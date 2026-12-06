@@ -1,5 +1,10 @@
 ## USB Creator 2.0.19 — 2026-11-23
 
+## USB Creator 2.0.22
+
+Newly installed recorder disks start Debian immediately with GRUB timeout zero on normal and recordfail boots. The USB installer keeps its installation and recovery choices. The Windows and macOS tools embed the same installer policy.
+
+
 - Show package and disk errors at the top of the installer error dialog. The graphical and text installers include the full available syslog and APT terminal log, with credential-related lines hidden.
 - Report the selected disk and boot verification failures on screen. The installed GRUB menu starts Debian after three seconds.
 

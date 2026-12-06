@@ -6,7 +6,7 @@ Self-hosted Linux NVR for RTSP cameras. This repository distributes evaluation b
 
 ## USB Creator — offline installation (macOS / Windows)
 
-Download [**CameraWall USB Creator 2.0.19**](https://github.com/alt-hn/camerawall-releases/releases/tag/creator-v2.0.19) to select a USB, download verified upstream components,
+Download [**CameraWall USB Creator 2.0.22**](https://github.com/alt-hn/camerawall-releases/releases/tag/creator-v2.0.22) to select a USB, download verified upstream components,
 create the bootable media locally, flash it and verify readback. Version 2 is compiled
 Go + Wails, with per-stage/per-file progress, transfer speed and action logs. No custom CameraWall
 ISO is required. Creator 2.0.19 checks GitHub for the latest public

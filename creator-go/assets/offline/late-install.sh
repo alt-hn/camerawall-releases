@@ -87,8 +87,8 @@ mkdir -p /target/etc/default/grub.d
 cat > /target/etc/default/grub.d/99-camerawall-bootcheck.cfg <<'GRUB'
 GRUB_DEFAULT=0
 GRUB_TIMEOUT_STYLE=menu
-GRUB_TIMEOUT=3
-GRUB_RECORDFAIL_TIMEOUT=3
+GRUB_TIMEOUT=0
+GRUB_RECORDFAIL_TIMEOUT=0
 GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX camerawall.bootcheck=1 "'$cw_installer_boot_arg'
 GRUB
 if ! in-target update-grub; then
