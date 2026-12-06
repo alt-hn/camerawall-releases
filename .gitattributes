@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# The Creator embeds these files verbatim for use on the Debian installer.
+creator-go/assets/** text=auto eol=lf
