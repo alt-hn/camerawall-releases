@@ -4,6 +4,16 @@ Self-hosted Linux NVR for RTSP cameras. This repository distributes evaluation b
 
 **[Latest public CameraWall release](https://github.com/alt-hn/camerawall-releases/releases/latest).** Read the attached `VALIDATION.md` for actual test coverage and limitations. Short synthetic tests do not establish sustained full-resolution camera capacity. Proxmox LXC and OS versions beyond the tested Debian environment remain unverified.
 
+## Setup in pictures · Hướng dẫn bằng hình ảnh
+
+| | English | Tiếng Việt |
+| --- | --- | --- |
+| 1 | [Make a USB and install the recorder](docs/USB-CREATOR.md) | [Tạo USB và cài đầu ghi](docs/USB-CREATOR-VI.md) |
+| 2 | [Add a camera and record](docs/CAMERAS.md) | [Thêm camera và bật ghi hình](docs/CAMERAS-VI.md) |
+| 3 | [Pair iPhone and check playback](docs/IPHONE.md) | [Ghép đôi iPhone và xem lại](docs/IPHONE-VI.md) |
+
+[![Cameras → Add camera](docs/guide/add-en.webp)](docs/CAMERAS.md)
+
 ## USB Creator — offline installation (macOS / Windows)
 
 Download [**CameraWall USB Creator 2.0.22**](https://github.com/alt-hn/camerawall-releases/releases/tag/creator-v2.0.22) to select a USB, download verified upstream components,
@@ -43,7 +53,7 @@ sudo ./install.sh
 sudo cat /etc/camerawall/initial-admin-password
 ```
 
-Open `http://SERVER` on a trusted LAN. Use **Cameras → Scan and add now** to discover and add ONVIF cameras, or enable **Auto mode** to check every minute and at startup. Supply the camera ONVIF account; choose whether new cameras record. Manual RTSP main/substream entry remains available. Choose **English / Tiếng Việt** on login or the sidebar. Enable continuous recording, and set a quota, retention and minimum-free-space reserve in Storage. The default recording directory is `/var/lib/camerawall/recordings`. Recording continues when browsers close.
+Open `http://SERVER` on a trusted LAN. Use **Cameras → Camera credentials and options → Save and scan** to discover and add ONVIF cameras, or enable **Auto mode** to check every minute and at startup. Supply the camera ONVIF account; choose whether new cameras record. Manual RTSP main/substream entry remains available. Choose **English / Tiếng Việt** on login or the sidebar. Enable continuous recording, and set a quota, retention and minimum-free-space reserve in Storage. The default recording directory is `/var/lib/camerawall/recordings`. Recording continues when browsers close.
 
 For an external recording disk, prepare its mount and service-user permissions first, then install with `sudo ./install.sh --storage /mnt/camerawall-recordings`. The archive's `docs/PROXMOX-LXC.md` explains unprivileged LXC bind mounts and UID/GID mapping. The archive also includes security, storage migration, upgrade and recovery guides.
 
@@ -65,4 +75,4 @@ Choose Headless, Display or Hybrid under **Local display**. Native output prefer
 
 ## Tiếng Việt
 
-Chọn **Ngôn ngữ → Tiếng Việt**. Trong trang **Camera**, nhập tài khoản ONVIF rồi nhấn **Quét và thêm ngay**, hoặc bật **Chế độ tự động** để quét mỗi phút và sau khi khởi động. Chọn ghi hình cho camera mới nếu cần. Camera cũ được bỏ qua; mật khẩu được mã hóa khi lưu. Nếu không tìm thấy camera, bật ONVIF, kiểm tra mạng multicast hoặc nhập địa chỉ ONVIF nội bộ. Camera không tương thích vẫn có thể thêm thủ công bằng RTSP. Gói cài đặt có hướng dẫn `docs/AUTO-SETUP-VI.md`.
+Chọn **Ngôn ngữ → Tiếng Việt**. Trong trang **Camera**, mở **Tài khoản camera và tùy chọn**, nhập tài khoản ONVIF rồi nhấn **Lưu và quét**, hoặc bật **Chế độ tự động** để quét mỗi phút và sau khi khởi động. Chọn ghi hình cho camera mới nếu cần. Camera cũ được bỏ qua; mật khẩu được mã hóa khi lưu. Nếu không tìm thấy camera, bật ONVIF, kiểm tra mạng multicast hoặc nhập địa chỉ ONVIF nội bộ. Camera không tương thích vẫn có thể thêm thủ công bằng RTSP. Gói cài đặt có hướng dẫn `docs/AUTO-SETUP-VI.md`.

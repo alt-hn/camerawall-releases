@@ -1,13 +1,92 @@
-# CameraWall USB Creator — cài offline
+# CameraWall USB Creator 2.0.22
 
-**Bản đầu để thử trên máy thật: chưa kiểm chứng trọn vẹn cài offline tới khi CameraWall chạy.**
+[Cài đầu ghi](USB-CREATOR-VI.md) · [Thêm camera](CAMERAS-VI.md) · [Ghép đôi iPhone và xem lại](IPHONE-VI.md)
 
-**Chỉ tải app Creator cho macOS hoặc Windows. Không cần tải ISO CameraWall.**
-App kiểm tra bản CameraWall công khai mới nhất trên GitHub mỗi lần tạo USB,
-lấy backend và renderer HDMI cùng phiên bản, rồi kiểm SHA-256. Cache chỉ được
+**Sao lưu cả hai ổ. Khi tạo bộ cài, USB sẽ bị xóa. Khi cài đầu ghi, ổ đích trên PC sẽ bị xóa. Ngắt các ổ chứa dữ liệu cần giữ trước khi khởi động. Auto là lựa chọn mặc định.**
+
+Dùng PC riêng để thử nghiệm. Chưa xác minh toàn bộ quá trình cài offline trên máy thật.
+
+[Tải USB Creator cho Mac hoặc Windows](https://github.com/alt-hn/camerawall-releases/releases/tag/creator-v2.0.22)
+
+Trong Assets, chọn .zip universal cho macOS 13 trở lên hoặc .exe x64 cho Windows 10/11 có WebView2. Không cần tải thêm ISO.
+
+Ảnh chụp dùng dữ liệu mẫu. Khung đỏ đánh dấu nút hoặc ô cần thao tác. Bấm ảnh để xem lớn.
+
+## Tạo USB cài đặt trên Mac hoặc Windows
+
+PC làm đầu ghi cần CPU Intel hoặc AMD x86-64, UEFI, RAM từ 2 GB và ổ đĩa từ 24 GiB. Chuẩn bị USB từ 4 GB, màn hình và bàn phím cho PC.
+
+### 1. Chọn đúng USB
+
+Dùng máy có Internet. Giải nén tệp .zip trên Mac hoặc mở tệp .exe trên Windows. Cắm USB, bấm Quét lại rồi đối chiếu tên và dung lượng trong ô USB đích.
+
+![Chọn đúng USB](guide/usb-vi.webp)
+
+### 2. Ghi bộ cài
+
+Kiểm tra bản sao lưu trước khi bấm Xóa USB và tạo bộ cài. Toàn bộ dữ liệu trên USB đã chọn sẽ mất. Cấp quyền truy cập đúng ổ và giữ nguyên USB trong lúc tải, ghi và đọc lại.
+
+![Ghi bộ cài](guide/erase-vi.webp)
+
+### 3. Chờ thông báo checksum khớp
+
+Nếu macOS hỏi khởi tạo ổ, chọn Ignore. Nếu Windows hỏi định dạng, chọn Cancel. Chỉ rút USB khi dòng trạng thái dưới cùng báo có thể tháo thiết bị.
+
+![Chờ thông báo checksum khớp](guide/verified-vi.webp)
+
+## Cài đầu ghi và đăng nhập
+
+Các sơ đồ dưới đây dùng đúng nhãn tiếng Anh của bộ cài offline. Tên ổ và IP chỉ là ví dụ. Giữ nguồn điện ổn định. Có thể cài từ USB khi không có Internet.
+
+### 1. Dùng phím mũi tên chọn Manual
+
+Cắm USB vào PC dành làm đầu ghi. Bật máy và mở Boot Menu, chọn dòng UEFI của USB. Ngay khi thấy menu CameraWall, dùng phím mũi tên chọn Manual - choose disk / Disk options rồi nhấn Enter. Sau 5 giây, mặc định Auto sẽ chạy và có thể tự chọn ổ để xóa.
+
+![Sơ đồ bộ cài. Dùng phím mũi tên chọn Manual](guide/boot-vi.webp)
+
+### 2. Đối chiếu ổ đích
+
+Đối chiếu model và dung lượng với ổ đã sao lưu rồi chọn dòng Ready của ổ đó. Nếu thiếu ổ, chọn Rescan disks. Chọn Cancel nếu chưa chắc chắn.
+
+![Sơ đồ bộ cài. Đối chiếu ổ đích](guide/disk-vi.webp)
+
+### 3. Chọn Install CameraWall
+
+Kiểm tra lại tên ổ ở đầu màn hình. Chọn Install CameraWall để cài mới. Bỏ qua Clean disk và Format a partition vì đây là các lệnh xóa dữ liệu riêng.
+
+![Sơ đồ bộ cài. Chọn Install CameraWall](guide/install-vi.webp)
+
+### 4. Chỉ xác nhận khi đúng ổ
+
+Confirm sẽ xóa toàn bộ ổ đã chọn, gồm hệ điều hành và tệp cũ. Nếu có sai khác, chọn Back. Chờ cài đặt hoàn tất rồi mới rút USB.
+
+![Sơ đồ bộ cài. Chỉ xác nhận khi đúng ổ](guide/confirm-disk-vi.webp)
+
+### 5. Tìm địa chỉ web và mật khẩu quản trị
+
+Cắm dây mạng từ đầu ghi tới router rồi khởi động lại từ ổ vừa cài. Tìm dòng Boot check: PASS. Trên máy khác cùng mạng nội bộ tin cậy, mở địa chỉ sau CameraWall READY. Dùng mật khẩu ở dòng CameraWall initial web password. Dòng Linux user dành cho hệ điều hành.
+
+![Sơ đồ bộ cài. Tìm địa chỉ web và mật khẩu quản trị](guide/ready-vi.webp)
+
+### 6. Đăng nhập với vai trò Quản trị viên
+
+Chọn Quản trị viên, nhập mật khẩu web rồi bấm Đăng nhập. Nếu trang không mở, kiểm tra dây mạng, địa chỉ IP trên PC và xem hai thiết bị đã cùng mạng chưa.
+
+![Đăng nhập với vai trò Quản trị viên](guide/login-vi.webp)
+
+**[Tiếp theo → Thêm camera](CAMERAS-VI.md)**
+
+<!-- technical -->
+
+<details>
+
+<summary>Thông số kỹ thuật, tùy chọn ổ đĩa và khôi phục khi lỗi</summary>
+
+USB Creator kiểm tra bản CameraWall công khai mới nhất trên GitHub mỗi lần tạo USB,
+lấy backend và renderer HDMI cùng phiên bản rồi kiểm SHA-256. Cache chỉ được
 dùng khi khớp gói đã chọn. Nếu không xác định được bản mới nhất, app dừng.
-USB đã tạo có thể cài offline. Sau khi cài, vào **Settings → Local display**
-và chọn **Hybrid** hoặc **Display** để bật màn hình HDMI.
+Sau khi cài, vào **Settings → Local display** và chọn **Hybrid** hoặc **Display**
+để bật màn hình HDMI.
 
 ## Tạo USB
 
@@ -58,6 +137,8 @@ kiểm tra/tái sử dụng cache, nối tiếp file tải dở. Không tự b�
   vùng hệ thống và EFI trên cùng ổ, không qua GRUB của USB cài. Nếu firmware
   báo không tìm thấy hệ điều hành, cắm lại USB để vào bản đã cài và kiểm tra
   thứ tự boot UEFI.
+
+</details>
 
 ## Cập nhật về sau
 

@@ -1,5 +1,7 @@
 # USB tự cài CameraWall — usb-v0.3.0
 
+> Đây là hướng dẫn cho ISO cũ cần Internet. Nếu bạn dùng USB Creator trên Mac hoặc Windows, hãy mở [hướng dẫn cài offline bằng hình ảnh](USB-CREATOR-VI.md). Sau khi đăng nhập, xem [cách thêm camera](CAMERAS-VI.md).
+
 Bản thử nghiệm dành cho thin client **x86-64, UEFI, Ethernet**. USB chứa Debian 12.15 netinst và firmware chính thức, không chứa CameraWall hoặc toàn bộ hệ điều hành đã cài. Debian tải gói từ `deb.debian.org`/`security.debian.org`; CameraWall tải **bản công khai mới nhất** từ GitHub Releases. OpenCV/NumPy tải từ PyPI, ba model YuNet/SFace/YOLOX từ commit OpenCV Zoo đã ghim; mọi file đều kiểm SHA-256 trước khi dùng. Không cần dịch vụ cloud riêng. Sau khi hoàn tất, CameraWall hoạt động trong LAN không cần Internet; cập nhật phần mềm vẫn cần Internet.
 
 **USB này tự xóa ổ nhỏ nhất đủ 24 GiB ngoài ổ đang boot, không hỏi xác nhận. Chỉ boot trên máy bạn chủ đích cài lại.**
